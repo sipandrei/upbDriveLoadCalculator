@@ -621,7 +621,7 @@ hold on; grid on; box on; axis equal;
 
 theta = linspace(0, 2*pi, 300);
 plot(params.mu * cos(theta), params.mu * sin(theta), 'g--', 'LineWidth', 1.5, 'DisplayName', sprintf('Nominal Grip (\\mu = %.1f G)', params.mu));
-plot((params.mu * 1.5) * cos(theta), (params.mu * 1.5) * sin(theta), 'r-', 'LineWidth', 2.0, 'DisplayName', sprintf('Filter Limit (1.5\\mu = %.2f G)', params.mu * 1.25));
+plot((params.mu * 1.5) * cos(theta), (params.mu * 1.5) * sin(theta), 'r-', 'LineWidth', 2.0, 'DisplayName', sprintf('Filter Limit (1.5\\mu = %.2f G)', params.mu * 1.5));
 
 % Rejected points
 scatter(rejectedCases(:,2), rejectedCases(:,1), 65, [0.65 0.65 0.65], 'x', 'LineWidth', 1.5, 'DisplayName', 'Filtered Out (> 1.875 G)');
