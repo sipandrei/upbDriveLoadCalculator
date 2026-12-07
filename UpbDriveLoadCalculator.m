@@ -629,8 +629,8 @@ scatter(rejectedCases(:,2), rejectedCases(:,1), 65, [0.65 0.65 0.65], 'x', 'Line
 % Valid points split by az
 az0  = loadCases(loadCases(:,3) == 0, :);
 az15 = loadCases(loadCases(:,3) > 0, :);
-scatter(az0(:,2),  az0(:,1),  80, [0.12 0.47 0.71], 'o', 'filled', 'MarkerEdgeColor', 'k', 'DisplayName', 'Valid: Flat Track (a_z = 0 G)');
-scatter(az15(:,2), az15(:,1), 90, [1.00 0.50 0.05], '^', 'filled', 'MarkerEdgeColor', 'k', 'DisplayName', 'Valid: Bump/Curb (a_z = 1.5 G)');
+az_15 = loadCases(loadCases(:,3) < 0, :);
+scatter(az0(:,2),  az0(:,1),  80, [0.12 0.47 0.71], 'o', 'filled', 'MarkerEdgeColor', 'k', 'DisplayName', 'Valid');
 
 xline(0, 'k:', 'HandleVisibility', 'off');
 yline(0, 'k:', 'HandleVisibility', 'off');
@@ -648,8 +648,10 @@ hold on; grid on; box on;
 scatter3(rejectedCases(:,1), rejectedCases(:,2), rejectedCases(:,3), 55, [0.65 0.65 0.65], 'x', 'LineWidth', 1.5, 'DisplayName', 'Filtered Out');
 scatter3(az0(:,1),  az0(:,2),  az0(:,3),  80, [0.12 0.47 0.71], 'o', 'filled', 'MarkerEdgeColor', 'k', 'DisplayName', 'Valid (a_z = 0 G)');
 scatter3(az15(:,1), az15(:,2), az15(:,3), 90, [1.00 0.50 0.05], '^', 'filled', 'MarkerEdgeColor', 'k', 'DisplayName', 'Valid (a_z = 1.5 G)');
+scatter3(az_15(:,1), az_15(:,2), az_15(:,3), 100, [1.00 0.30, 0.45], '^', 'filled', 'MarkerEdgeColor', 'k', 'DisplayName', 'Valid (a_z = 1.5 G)');
 
-for zVal = [0, 1.5]
+
+for zVal = [-1.5,0, 1.5]
     plot3((params.mu * 1.5) * cos(theta), (params.mu * 1.5) * sin(theta), zVal * ones(size(theta)), 'r--', 'LineWidth', 1.2, 'HandleVisibility', 'off');
 end
 
