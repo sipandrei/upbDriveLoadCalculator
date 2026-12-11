@@ -262,21 +262,16 @@ fprintf('>> BARA CRITICĂ: %s | SF_minim = %.2f (%s) | Lungime tub = %.1f mm\n',
 %% ========================================================================
 %  5. MODUL DIMENSIONARE  INSERT(TRACȚIUNE MAXIMĂ)
 %  ========================================================================
-sizing.max_strength_adhesive_DP460 = 18; %MPa 18MPa for 3M™ DP460 and 28MPa for 3M™ EC-9323 B/A
-sizing.adjusted_strength_adhesive_DP460 = sizing.max_strength_adhesive_DP460 / sizing.SF_target; % strength divided by fos
-sizing.max_strength_adhesive_9323 = 28; %MPa 18MPa for 3M™ DP460 and 28MPa for 3M™ EC-9323 B/A
-sizing.adjusted_strength_adhesive_9323 = sizing.max_strength_adhesive_9323 / sizing.SF_target; % strength divided by fos
+sizing.max_strength_adhesive_ET5429 = 15; %MPa 15MPa for Permabond ET5429 on CFRP Epoxy @ 100 Celsius
+sizing.adjusted_strength_adhesive_ET5429 = sizing.max_strength_adhesive_ET5429 / sizing.SF_target; % strength divided by fos
 sizing.layer_thickness = 0.2; %mm
 sizing.insert_diameter = sizing.Do_mm-2*sizing.t_mm-2*sizing.layer_thickness;
 F_tens_dyn_max = max(F_tens_dyn);
 
-L_insert_DP460 = F_tens_dyn_max / (pi*sizing.insert_diameter*sizing.adjusted_strength_adhesive_DP460);
-L_insert_9323 = F_tens_dyn_max / (pi*sizing.insert_diameter*sizing.adjusted_strength_adhesive_9323);
+L_insert_ET5429 = F_tens_dyn_max / (pi*sizing.insert_diameter*sizing.adjusted_strength_adhesive_ET5429);
 
-fprintf('>> Lungimea de lipire pentru insert, cu 3M™ DP460: %.2f mm -> rotunjit: %i mm\n', ...
-    L_insert_DP460, ceil(L_insert_DP460));
-fprintf('>> Lungimea de lipire pentru insert, cu 3M™ EC-9323 B/A: %.2f mm -> rotunjit: %i mm\n', ...
-    L_insert_9323, ceil(L_insert_9323));
+fprintf('>> Lungimea de lipire pentru insert, cu Permabond ET5429 pe CFRP-Epoxy la 100 grade Celsius: %.2f mm -> rotunjit: %i mm\n', ...
+    L_insert_ET5429, ceil(L_insert_ET5429));
 
 %% ========================================================================
 %  6. MODUL DIMENSIONARE SURUBURI (FORTA MAXIMĂ)
