@@ -21,6 +21,9 @@ params.mu = 1.5;                     % Coeficient de frecare pneu-asfalt
 params.Downforce = 600;              % N (portanță aerodinamică)
 params.PressureCenterDist = 0.6;     % Distribuție aero pe spate (60% spate / 40% față)
 
+% Date material insert - ALU 6061
+sizing.yield_alu_6061 = 270; %MPa
+
 % 2. HARDPOINTS GEOMETRIE (GEOM) [x; y; z] în mm (Partea stângă +Y)
 geom.FrontUpBack   = [-102.87; 295.31; 267.72];
 geom.FrontUpFront  = [127.36;  263.04; 302.05];
@@ -272,11 +275,10 @@ F_tens_dyn_max = max(F_tens_dyn);
 % sizing.max_strength_adhesive_EC9323 = 28; %MPa 15MPa for Permabond ET5429 on CFRP Epoxy @ 100 Celsius
 % sizing.adjusted_strength_adhesive_EC9323 = sizing.max_strength_adhesive_EC9323 / sizing.SF_target; % strength divided by fos
 % 
-% L_insert_ET5429 = F_tens_dyn_max / (pi*sizing.insert_diameter*sizing.adjusted_strength_adhesive_ET5429);
 % L_insert_DP460 = F_tens_dyn_max / (pi*sizing.insert_diameter*sizing.adjusted_strength_adhesive_DP460);
+% L_insert_EC9323 = F_tens_dyn_max / (pi*sizing.insert_diameter*sizing.adjusted_strength_adhesive_EC9323);
 
-L_insert_EC9323 = F_tens_dyn_max / (pi*sizing.insert_diameter*sizing.adjusted_strength_adhesive_EC9323);
-
+L_insert_ET5429 = F_tens_dyn_max / (pi*sizing.insert_diameter*sizing.adjusted_strength_adhesive_ET5429);
 
 % fprintf('>> Lungimea de lipire pentru insert, cu 3M DP460: %.2f mm -> rotunjit: %i mm\n', ...
 %     L_insert_DP460, ceil(L_insert_DP460));
@@ -286,6 +288,14 @@ L_insert_EC9323 = F_tens_dyn_max / (pi*sizing.insert_diameter*sizing.adjusted_st
 fprintf('>> Lungimea de lipire pentru insert, cu Permabond ET5429 pe CFRP-Epoxy la 100 grade Celsius: %.2f mm -> rotunjit: %i mm\n', ...
     L_insert_ET5429, ceil(L_insert_ET5429));
 
+% verificare insert
+sizing.insert_inner_diameter = 10; %mm
+sizing.insert_area = pi*(sizing.insert_diameter^2-sizing.insert_inner_diameter^2)/4;
+sigma_insert = F_tens_dyn_max/sizing.insert_area;
+insert_safety_factor = sizing.yield_alu_6061/sigma_insert;
+insert_safety_margin = sizing.yield_alu_6061/sigma_insert/sizing.SF_target-1;
+fprintf('>> Tensiunea maxima din insert este de %.0f MPa, avand un factor de siguranta de %.1f si o marja de siguranta de %.1f\n', ...
+sigma_insert,insert_safety_factor,insert_safety_margin);
 
 %% ========================================================================
 %  6. MODUL DIMENSIONARE SURUBURI (FORTA MAXIMĂ)
@@ -672,3 +682,28 @@ title('3D Load Case Space (a_x, a_y, a_z)', 'FontWeight', 'bold');
 view(-55, 22); rotate3d on;
 legend('Location', 'northeast', 'FontSize', 8.5);
 hold off;
+
+function [L_front, L_back, angle_deg] = getArmDimensions(P_Wheel, P_Front, P_Back)
+vF = P_Front - P_Wheel;
+vB = P_Back  - P_Wheel;
+
+L_front   = norm(vF);
+L_back    = norm(vB);
+angle_deg = acosd(dot(vF, vB) / (L_front * L_back));
+end
+
+[L_FU_f, L_FU_b, ang_FU] = getArmDimensions(geom.FrontUpWheel,  geom.FrontUpFront,  geom.FrontUpBack);
+[L_FL_f, L_FL_b, ang_FL] = getArmDimensions(geom.FrontLowWheel, geom.FrontLowFront, geom.FrontLowBack);
+[L_RU_f, L_RU_b, ang_RU] = getArmDimensions(geom.RearUpWheel,   geom.RearUpFront,   geom.RearUpBack);
+[L_RL_f, L_RL_b, ang_RL] = getArmDimensions(geom.RearLowWheel,  geom.RearLowFront,  geom.RearLowBack);
+
+disp("Length Front  |  Length Back  |   Angle")
+disp("Front Upper");
+disp([L_FU_f, L_FU_b, ang_FU]);
+disp("Front Lower");
+disp([L_FL_f, L_FL_b, ang_FL]);
+
+disp("Rear Upper");
+disp([L_RU_f, L_RU_b, ang_RU]);
+disp("Rear Lower");
+disp([L_RL_f, L_RL_b, ang_RL]);
