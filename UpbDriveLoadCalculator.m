@@ -4,17 +4,18 @@
 clear; clc; close all;
 
 % 1. DATE DE INTRARE VEHICUL (PARAMS)
+param.tireRadiusModifier = 24;       % mm - bigger tires
 params.mass = 255 + 80;              % kg (masă totală cu pilot)
 params.massUnsprung = 33.8;          % kg (masă nesuspendată)
 params.massSprung = params.mass - params.massUnsprung; % kg
 params.trackwidth = 1110;            % mm
 params.g = 9.806;                    % m/s^2
 params.wheelbase = 1550;             % mm
-params.cgHeight = 300;               % mm
+params.cgHeight = 300 + param.tireRadiusModifier;               % mm
 params.weightDist = 0.5;             % Distribuție masă față
 params.rearRollCenterHeight = 50;    % mm
 params.frontRollCenterHeight = 40;   % mm
-params.tireRadius = 225;             % mm
+params.tireRadius = 235 + param.tireRadiusModifier;             % mm
 params.cfw = 1;                      % Rigiditate ruliu față
 params.crw = 1;                      % Rigiditate ruliu spate
 params.mu = 1.5;                     % Coeficient de frecare pneu-asfalt
@@ -25,33 +26,33 @@ params.PressureCenterDist = 0.6;     % Distribuție aero pe spate (60% spate / 4
 sizing.yield_alu_6061 = 270; %MPa
 
 % 2. HARDPOINTS GEOMETRIE (GEOM) [x; y; z] în mm (Partea stângă +Y)
-geom.FrontUpBack   = [-102.87; 295.31; 267.72];
-geom.FrontUpFront  = [127.36;  263.04; 302.05];
-geom.FrontUpWheel  = [-9.43;   498.18; 324.36];
+geom.FrontUpBack   = [-102.87; 295.31; 267.72 + param.tireRadiusModifier];
+geom.FrontUpFront  = [127.36;  263.04; 302.05 + param.tireRadiusModifier];
+geom.FrontUpWheel  = [-9.43;   498.18; 324.36 + param.tireRadiusModifier];
 
-geom.FrontLowBack  = [-124.89; 289.62; 124.89];
-geom.FrontLowFront = [129.89;  264.20; 135.79];
-geom.FrontLowWheel = [9.88;    514.19; 141.41];
+geom.FrontLowBack  = [-124.89; 289.62; 124.89 + param.tireRadiusModifier];
+geom.FrontLowFront = [129.89;  264.20; 135.79 + param.tireRadiusModifier];
+geom.FrontLowWheel = [9.88;    514.19; 141.41 + param.tireRadiusModifier];
 
-geom.FrontTieChassis = [95.00; 229.81; 160.00];
-geom.FrontTieWheel   = [80.00; 530.00; 170.00];
+geom.FrontTieChassis = [95.00; 229.81; 160.00 + param.tireRadiusModifier];
+geom.FrontTieWheel   = [80.00; 530.00; 170.00 + param.tireRadiusModifier];
 
-geom.FrontActChassis = [3.99;  287.75; 110.89];
-geom.FrontActWheel   = [-4.88; 464.30; 290.81];
+geom.FrontActChassis = [3.99;  287.75; 110.89 + param.tireRadiusModifier];
+geom.FrontActWheel   = [-4.88; 464.30; 290.81 + param.tireRadiusModifier];
 
-geom.RearUpBack    = [-131.11 - params.wheelbase; 219.87; 299.21];
-geom.RearUpFront   = [164.73  - params.wheelbase; 339.97; 272.80];
-geom.RearUpWheel   = [0       - params.wheelbase; 504.52; 331.00];
+geom.RearUpBack    = [-131.11 - params.wheelbase; 219.87; 299.21 + param.tireRadiusModifier];
+geom.RearUpFront   = [164.73  - params.wheelbase; 339.97; 272.80 + param.tireRadiusModifier];
+geom.RearUpWheel   = [0       - params.wheelbase; 504.52; 331.00 + param.tireRadiusModifier];
 
-geom.RearLowBack   = [-134.02 - params.wheelbase; 211.15; 136.74];
-geom.RearLowFront  = [128.54  - params.wheelbase; 332.78; 137.60];
-geom.RearLowWheel  = [0       - params.wheelbase; 531.20; 141.00];
+geom.RearLowBack   = [-134.02 - params.wheelbase; 211.15; 136.74 + param.tireRadiusModifier];
+geom.RearLowFront  = [128.54  - params.wheelbase; 332.78; 137.60 + param.tireRadiusModifier];
+geom.RearLowWheel  = [0       - params.wheelbase; 531.20; 141.00 + param.tireRadiusModifier];
 
-geom.RearTieChassis  = [-130.00 - params.wheelbase; 215.00; 210.00];
-geom.RearTieWheel    = [-70.00  - params.wheelbase; 506.51; 234.13];
+geom.RearTieChassis  = [-130.00 - params.wheelbase; 215.00; 210.00 + param.tireRadiusModifier];
+geom.RearTieWheel    = [-70.00  - params.wheelbase; 506.51; 234.13 + param.tireRadiusModifier];
 
-geom.RearActWheel    = [32.32 - params.wheelbase; 441.15; 167.80];
-geom.RearActChassis  = [43.43 - params.wheelbase; 305.54; 367.52];
+geom.RearActWheel    = [32.32 - params.wheelbase; 441.15; 167.80 + param.tireRadiusModifier];
+geom.RearActChassis  = [43.43 - params.wheelbase; 305.54; 367.52 + param.tireRadiusModifier];
 
 geom.FrontContact  = [0; params.trackwidth/2; 0];
 geom.RearContact   = [-params.wheelbase; params.trackwidth/2; 0];
@@ -61,7 +62,7 @@ geom.RearContact   = [-params.wheelbase; params.trackwidth/2; 0];
 % =========================================================================
 ax_range = [-2, -1.5, -1.0, 0.0, 1.0,1.5,2.0, 0.5, -0.5]; % G (negativ = frânare, pozitiv = accelerare)
 ay_range = [0.0, 1.0, 1.5, 2, -2, -1.5, -1, 0.5, -0.5];         % G (viraj dreapta)
-az_range = [0.0, 1.5, -1.5];                   % G (0 = pistă plană, 1.5 = trecere peste vibrator/bump)
+az_range = [0.0,-1.5,1.5];                   % G (0 = pistă plană, 1.5 = trecere peste vibrator/bump)
 
 [AX, AY, AZ] = ndgrid(ax_range, ay_range, az_range);
 loadCases = [AX(:), AY(:), AZ(:)];
